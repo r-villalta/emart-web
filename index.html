@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Emart: accesorios y gadgets en Bolivia. Power banks, cargadores, cables, audio y más.">
+<meta name="description" content="Emart Bolivia: cargadores, cables, hubs, adaptadores y soportes de Anker, Ugreen y Baseus. Pedidos por WhatsApp y envíos a toda Bolivia.">
+<meta name="theme-color" content="#0B3BD1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<meta property="og:site_name" content="Emart">
+<meta property="og:title" content="Emart Bolivia · Cargadores, cables y accesorios">
+<meta property="og:description" content="Anker, Ugreen y Baseus en Bolivia. Elige por categoría y marca, y pide por WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B3BD1'/%3E%3Ctext x='16' y='22.5' font-family='Arial,sans-serif' font-size='19' font-weight='700' text-anchor='middle' fill='%23A8E63B'%3Ee%3C/text%3E%3C/svg%3E">
 <meta name="robots" content="noindex">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Emart Tienda</title>
+<title>Emart Bolivia · Cargadores, cables, hubs y accesorios</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
@@ -20,9 +27,13 @@
   --paper:#FFFFFF;     /* tarjetas y header */
   --tile:#ECEEF2;      /* fondo de imágenes */
   --ink:#111318;
-  --muted:#6B7180;
+  --muted:#5D6371;
   --line:#E3E6EB;
   --dark:#16181D;      /* bloques oscuros puntuales */
+  /* movimiento: una sola curva de salida y tres duraciones para todo el sitio */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+  --t1:.16s; --t2:.26s; --t3:.42s;
   --f-display:"Sora",ui-sans-serif,system-ui,sans-serif;
   --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -32,7 +43,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -224,6 +235,23 @@ select{padding:9px 14px;border-radius:999px;border:0;background:var(--paper);col
 .pd .thumbs div{width:76px;height:76px;border-radius:16px;background:var(--paper);display:grid;place-items:center;box-shadow:inset 0 0 0 2px transparent}
 .pd .thumbs div.on{box-shadow:inset 0 0 0 2px var(--ink)}
 .pd .thumbs svg{width:68%;height:68%}
+/* fotos reales de producto (fondo blanco del fabricante) */
+.pimg{width:100%;height:100%;object-fit:contain;padding:9%;transition:transform .4s}
+.card:hover .img .pimg{transform:scale(1.04)}
+.card .img:has(.pimg),.pd .gal:has(.pimg),.pd .thumbs div:has(.pimg),.mega .prods .th:has(.pimg),.line .th:has(.pimg){background:#fff}
+.pd .gal .pimg{padding:6%}
+.pd .thumbs .pimg,.line .th .pimg,.mega .prods .th .pimg{padding:8%}
+.brand{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.pd .brand{font-size:12px;margin-bottom:8px}
+/* filtro por marca */
+.bfil{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-12px 0 28px}
+.bfil>span{font-size:13px;color:var(--muted);margin-right:4px}
+.bchip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:0 14px;min-height:40px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.bchip small{color:var(--muted);font-size:12px}
+.bchip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.bchip[aria-pressed="true"] small{color:#fff;opacity:.8}
+.bchip:disabled{opacity:.4;cursor:default}
+.bclear{border:0;background:none;color:var(--blue);font-size:13px;font-weight:600;padding:0 6px;min-height:40px}
 .pd h1{font-size:clamp(28px,3.2vw,40px);margin:6px 0 10px}
 .pd .lead{color:var(--muted);font-size:16px;margin:0}
 .pd .pprice{display:flex;align-items:baseline;gap:10px;margin-top:18px;font-variant-numeric:tabular-nums}
@@ -259,7 +287,7 @@ select{padding:9px 14px;border-radius:999px;border:0;background:var(--paper);col
 .line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center}
 .line .th{width:64px;height:64px;border-radius:14px;background:var(--bg);display:grid;place-items:center}
 .line .th svg{width:78%;height:78%}
-.line small{color:var(--muted)}
+.line small{display:block;color:var(--muted)}
 .tot{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}
 .tot .row{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
@@ -270,16 +298,82 @@ select{padding:9px 14px;border-radius:999px;border:0;background:var(--paper);col
 .brandpanel .r{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .brandpanel input[type=color]{width:44px;height:30px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px}
 .brandpanel input[type=text]{width:92px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg);color:var(--ink);font:inherit;font-size:12px}
+
+/* ===== Movimiento coherente ===== */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+@keyframes pop{40%{transform:scale(1.28)}}
+@keyframes tick{from{transform:translateY(-35%);opacity:0}}
+.btn,.pill,.bchip,.icon-btn,.qty button,.quick,.rail-nav button,.tabs button,.wa-float{transition:background-color var(--t2) var(--ease),color var(--t2) var(--ease),box-shadow var(--t2) var(--ease),transform var(--t1) var(--ease),opacity var(--t2) var(--ease)}
+.btn:active,.pill:active,.bchip:active,.icon-btn:active,.qty button:active,.quick:active,.rail-nav button:active,.wa-float:active{transform:scale(.96)}
+.wa-float:hover{transform:translateY(-2px)}
+.pill:not(.on):hover{background:var(--tile)}
+.bchip:not([aria-pressed="true"]):hover{border-color:var(--ink)}
+.js .reveal{opacity:0;transform:translateY(14px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity var(--t3) var(--ease),transform var(--t3) var(--ease);transition-delay:var(--d,0s)}
+nav.main>div:hover .mega,nav.main>div:focus-within .mega{animation:drop var(--t2) var(--ease)}
+nav.main.open{animation:drop var(--t2) var(--ease)}
+.searchbox:not([hidden]){animation:drop var(--t2) var(--ease)}
+.badge.bump{animation:pop .36s var(--ease)}
+.qty span.tick{animation:tick var(--t2) var(--ease)}
+.card .img{transition:box-shadow var(--t3) var(--ease)}
+.card:hover .img{box-shadow:0 18px 40px -26px rgba(17,19,24,.35)}
+.btn.done{background:var(--green);color:var(--on-green)}
+/* carrito: entra deslizando, el fondo se oscurece */
+.scrim{opacity:0;visibility:hidden;transition:opacity var(--t3) var(--ease),visibility 0s var(--t3)}
+.scrim.open{opacity:1;visibility:visible;transition:opacity var(--t3) var(--ease)}
+.drawer{transform:translateX(104%);visibility:hidden;transition:transform var(--t3) var(--ease),visibility 0s var(--t3);box-shadow:-24px 0 60px -30px rgba(17,19,24,.4)}
+.drawer.open{transform:none;visibility:visible;transition:transform var(--t3) var(--ease)}
+.line{animation:rise var(--t2) var(--ease) both}
+.line a{color:inherit}
+.line .col{display:block;color:var(--muted);font-size:12px}
+/* aviso */
+.toast:not([hidden]){animation:rise var(--t2) var(--ease)}
+body.cart-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 18px)}
+/* saltar al contenido */
+.skip{position:fixed;left:12px;top:12px;z-index:100;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:10px 16px;font-weight:600;transform:translateY(-160%);transition:transform var(--t2) var(--ease)}
+.skip:focus{transform:none}
+main:focus{outline:none}
+/* áreas táctiles de 44 px sin cambiar el dibujo */
+.dot,.pp{position:relative}
+.dot::after{content:"";position:absolute;inset:-18px -4px}
+.pp::after{content:"";position:absolute;inset:-8px}
+.rail-nav button{width:44px;height:44px}
+.qty button{width:44px;height:44px}
+@media (hover:none){.quick{padding:10px 16px}}
+/* color seleccionable */
+.cswatch{width:32px;height:32px;border-radius:50%;border:0;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);position:relative;transition:box-shadow var(--t2) var(--ease),transform var(--t1) var(--ease)}
+.cswatch::after{content:"";position:absolute;inset:-6px}
+.cswatch[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.15),0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.cswatch:active{transform:scale(.92)}
+.opt h4 b{color:var(--ink);font-weight:600}
+.pd .thumbs div{cursor:pointer;transition:box-shadow var(--t2) var(--ease)}
+.pd .gal>svg,.pd .gal>.pimg{animation:rise var(--t2) var(--ease)}
+/* marcas */
+.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bcard{background:var(--paper);border-radius:24px;padding:28px;display:grid;gap:8px;transition:transform var(--t2) var(--ease),box-shadow var(--t2) var(--ease)}
+.bcard:hover{transform:translateY(-3px);box-shadow:0 18px 40px -26px rgba(17,19,24,.35)}
+.bcard b{font-family:var(--f-display);font-size:26px;letter-spacing:-.02em}
+.bcard p{margin:0;color:var(--muted);font-size:14px}
+.bcard span{color:var(--blue);font-weight:600;font-size:14px;margin-top:6px}
+@media (max-width:760px){.brands{grid-template-columns:1fr}}
+/* formularios */
+.fld input[aria-invalid="true"],.fld textarea[aria-invalid="true"],#nlIn[aria-invalid="true"]{box-shadow:inset 0 0 0 1.5px #C2341D}
+.err{color:#C2341D;font-size:12.5px;min-height:0}
+.err:empty{display:none}
+/* ficha en celular: foto más baja para ver precio y botón sin bajar tanto */
+@media (max-width:820px){.pd .gal{aspect-ratio:4/3}.pd .gal svg{height:70%}.pd .thumbs div{width:60px;height:60px}}
 </style>
 </head>
 <body>
 
+<button class="skip" id="skip" type="button">Saltar al contenido</button>
 <div class="proto"><div class="wrap"><span><b>Prototipo</b> · Productos, precios, fotos, reseñas y contacto son de ejemplo.</span><button id="openBrand" type="button">Ajustar logo y colores</button></div></div>
-<div class="announce"><div class="wrap">Black Friday Emart: hasta 30% de descuento en carga rápida<a href="#ofertas">Comprar ahora →</a></div></div>
+<div class="announce"><div class="wrap">Ofertas de Navidad en Anker, Ugreen y Baseus<a href="#ofertas">Ver ofertas →</a></div></div>
 
 <div class="hdr"><div class="wrap">
   <div class="bar">
-    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menú" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 16h16"/></svg></button>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 16h16"/></svg></button>
     <a class="logo" href="#inicio"><span class="mark" id="logoMark">e</span>emart</a>
     <nav class="main" id="nav"></nav>
     <div class="tools">
@@ -288,16 +382,16 @@ select{padding:9px 14px;border-radius:999px;border:0;background:var(--paper);col
       <button class="icon-btn" id="cartBtn" aria-label="Abrir carrito" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" id="cartCount" hidden>0</span></button>
     </div>
   </div>
-  <div class="searchbox" id="searchbox" hidden><input id="q" placeholder="Buscar power banks, cargadores, audífonos…" aria-label="Buscar productos"></div>
+  <div class="searchbox" id="searchbox" hidden><input id="q" type="search" placeholder="Buscar cargadores, cables, hubs, Anker…" aria-label="Buscar productos" autocomplete="off"></div>
 </div></div>
 
-<main id="view"></main>
+<main id="view" tabindex="-1"></main>
 
 <footer><div class="wrap">
   <div class="ftop">
-    <div class="nl"><h3>Regístrate para recibir ofertas exclusivas del 5% y las últimas novedades</h3>
-      <form id="nl"><input id="nlIn" aria-label="Correo o WhatsApp" placeholder="Correo o WhatsApp"><button class="btn blue" type="submit" style="padding:9px 18px">Suscribirme</button></form></div>
-    <div><h4>Productos</h4><ul><li><a href="#catalogo-carga">Power banks</a></li><li><a href="#catalogo-cargadores">Cargadores</a></li><li><a href="#catalogo-cables">Cables</a></li><li><a href="#catalogo-audio">Audio</a></li><li><a href="#catalogo-accesorios">Accesorios</a></li></ul></div>
+    <div class="nl"><h3>Recibe las ofertas y novedades de Emart antes que nadie</h3>
+      <form id="nl" name="novedades" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate><input type="hidden" name="form-name" value="novedades"><input name="bot-field" hidden tabindex="-1" autocomplete="off"><input id="nlIn" name="contacto" aria-label="Correo o WhatsApp" aria-describedby="nlErr" placeholder="Correo o WhatsApp" autocomplete="email"><button class="btn blue" type="submit" style="padding:9px 18px">Suscribirme</button></form><p class="err" id="nlErr" role="alert"></p></div>
+    <div><h4>Productos</h4><ul><li><a href="#catalogo-cargadores">Cargadores</a></li><li><a href="#catalogo-cables">Cables</a></li><li><a href="#catalogo-hubs">Hubs</a></li><li><a href="#catalogo-adaptadores">Adaptadores</a></li><li><a href="#catalogo-soportes">Soportes</a></li><li><a href="#catalogo-otros">Otros</a></li></ul></div>
     <div><h4>Sobre Emart</h4><ul><li><a href="#inicio">Quiénes somos</a></li><li><a href="#inicio">Blog</a></li><li><a href="#contacto">Ventas por mayor</a></li></ul></div>
     <div><h4>Soporte</h4><ul><li><a href="#contacto">Contacto</a></li><li><a href="#contacto">Rastrear pedido</a></li><li><a href="#contacto">Garantía</a></li><li><a href="#contacto">Preguntas frecuentes</a></li></ul></div>
     <div><h4>Políticas</h4><ul><li><a href="#contacto">Envíos</a></li><li><a href="#contacto">Cambios y devoluciones</a></li><li><a href="#contacto">Privacidad</a></li><li><a href="#contacto">Términos</a></li></ul></div>
@@ -311,9 +405,9 @@ select{padding:9px 14px;border-radius:999px;border:0;background:var(--paper);col
 </div></footer>
 
 <button class="wa-float" id="waFloat" aria-label="Escribir por WhatsApp" type="button"><svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg></button>
-<div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" hidden aria-label="Carrito">
-  <header><h3 style="font-size:20px">Tu carrito</h3><button class="icon-btn" id="closeCart" aria-label="Cerrar carrito" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <header><h3 style="font-size:20px" id="cartTitle">Tu carrito</h3><button class="icon-btn" id="closeCart" aria-label="Cerrar carrito" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
   <div class="lines" id="lines"></div><div class="tot" id="tot"></div>
 </aside>
 <div class="brandpanel" id="brandPanel" hidden>
@@ -323,10 +417,14 @@ select{padding:9px 14px;border-radius:999px;border:0;background:var(--paper);col
   <div class="fld"><label for="logoFile">Logo (PNG/SVG)</label><input type="file" id="logoFile" accept="image/*"></div>
   <button class="btn ghost" id="resetBrand" type="button" style="padding:8px">Restablecer</button>
 </div>
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
 (function(){
+document.documentElement.classList.add("js");
+/* === Configuración de la tienda: poner el número real con código de país, sin + ni espacios (ej. 59171234567) === */
+const WA_NUM="";
+const ENVIO_GRATIS=300;
 const fmt=n=>"Bs "+n.toLocaleString("es-BO");
 function art(type, col){
   const c = col || "var(--brand)"; const gid = "g"+(art.n=(art.n||0)+1);
@@ -344,53 +442,68 @@ function art(type, col){
 }
 
 
-const CATS=[{id:"carga",name:"Power banks"},{id:"cargadores",name:"Cargadores"},{id:"cables",name:"Cables"},{id:"audio",name:"Audio"},{id:"wearables",name:"Smartwatch"},{id:"accesorios",name:"Accesorios"}];
+const CATS=[{id:"cargadores",name:"Cargadores"},{id:"cables",name:"Cables"},{id:"hubs",name:"Hubs"},{id:"adaptadores",name:"Adaptadores"},{id:"soportes",name:"Soportes"},{id:"otros",name:"Otros"}];
 const B="var(--blue)",G="var(--green)";
 const P=[
- {id:"pb20",cat:"carga",type:"powerbank",name:"Power Bank 20.000 mAh Pro",sub:"Pantalla digital · 65W",price:289,old:349,col:G,cols:["#1b1e24","#e9ecf1"],specs:{"Capacidad":"20.000 mAh","Potencia":"65 W máx.","Puertos":"2× USB-C, 1× USB-A","Peso":"380 g"}},
- {id:"pbmag",cat:"carga",type:"powerbank",name:"Power Bank magnético 5.000 mAh",sub:"Se adhiere a tu iPhone",price:179,old:209,col:B,cols:["#e9ecf1","#A8E63B"],specs:{"Capacidad":"5.000 mAh","Carga":"Magnética 15 W"}},
- {id:"pb10",cat:"carga",type:"powerbank",name:"Power Bank 10.000 mAh Slim",sub:"Compacto · 22.5W",price:149,col:B,cols:["#1b1e24","#0B3BD1"],specs:{"Capacidad":"10.000 mAh","Potencia":"22,5 W"}},
- {id:"gan65",cat:"cargadores",type:"charger",name:"Cargador GaN 65W",sub:"3 puertos · laptop y celular",price:219,old:259,col:B,cols:["#f4f6fa","#1b1e24"],specs:{"Potencia":"65 W","Tecnología":"GaN","Puertos":"2× USB-C, 1× USB-A"}},
- {id:"mag15",cat:"cargadores",type:"magsafe",name:"Cargador magnético 15W",sub:"Inalámbrico · MagSafe",price:129,col:B,cols:["#f4f6fa","#1b1e24"],isNew:1,specs:{"Potencia":"15 W","Tipo":"Inalámbrico magnético"}},
- {id:"gan20",cat:"cargadores",type:"charger",name:"Cargador rápido 20W",sub:"USB-C · iPhone y Android",price:79,col:G,cols:["#f4f6fa"],specs:{"Potencia":"20 W","Puerto":"USB-C PD"}},
- {id:"cc100",cat:"cables",type:"cable",name:"Cable USB-C 100W",sub:"Trenzado · 1,5 m",price:59,old:75,col:B,cols:["#1b1e24","#0B3BD1"],specs:{"Potencia":"100 W","Largo":"1,5 m"}},
- {id:"cl",cat:"cables",type:"cable",name:"Cable USB-C a Lightning",sub:"Carga rápida · 1 m",price:49,col:G,cols:["#f4f6fa"],specs:{"Largo":"1 m"}},
- {id:"tws",cat:"audio",type:"earbuds",name:"Audífonos ANC",sub:"Cancelación de ruido · 30 h",price:259,old:319,col:B,cols:["#f4f6fa","#1b1e24"],specs:{"Bluetooth":"5.3","Batería":"30 h con estuche","Cancelación":"Activa (ANC)"}},
- {id:"spk",cat:"audio",type:"speaker",name:"Parlante portátil",sub:"Resistente al agua · 12 h",price:199,col:G,cols:["#1b1e24","#A8E63B"],isNew:1,specs:{"Potencia":"10 W","Batería":"12 h","Resistencia":"IPX6"}},
- {id:"sw",cat:"wearables",type:"watch",name:"Smartwatch deportivo",sub:"AMOLED · 7 días",price:299,old:369,col:G,cols:["#1b1e24","#e9ecf1"],specs:{"Pantalla":"1,8\" AMOLED","Batería":"Hasta 7 días"}},
- {id:"hold",cat:"accesorios",type:"holder",name:"Soporte magnético para auto",sub:"Rejilla · 360°",price:69,col:B,cols:["#1b1e24"],specs:{"Montaje":"Rejilla","Rotación":"360°"}},
- {id:"desk",cat:"accesorios",type:"holder",name:"Soporte de escritorio",sub:"Aluminio · ajustable",price:89,col:G,cols:["#c9d0da","#1b1e24"],specs:{"Material":"Aluminio"}}
+ {id:"ug-nexode65",cat:"cargadores",brand:"Ugreen",type:"charger",name:"UGREEN Nexode 65W 3 puertos",sub:"GaN · 2× USB-C + 1× USB-A",price:329,old:379,col:B,cols:["#f4f6fa"],img:"https://www.ugreen.com/cdn/shop/files/51L2WuVkQfL.jpg?v=1763997007&width=900",desc:"Un solo cargador para la laptop, el celular y los audífonos. Entrega hasta 65 W por un puerto USB-C, suficiente para cargar una MacBook Air o una laptop USB-C, y reparte la potencia cuando conectas varios equipos.",specs:{"Marca":"UGREEN","Potencia máx.":"65 W (un USB-C)","Puertos":"2× USB-C, 1× USB-A","Tecnología":"GaN"}},
+ {id:"ak-643",cat:"cables",brand:"Anker",type:"cable",name:"Anker 643 Cable USB-C a USB-C (Flow)",sub:"Silicona suave · 100 W",price:149,col:B,cols:["#1b1e24"],img:"https://cdn.shopify.com/s/files/1/0493/9834/9974/files/A8553012_Rich_image_TD01_US_V1.png?v=1753062423&width=900",desc:"Cable de silicona suave que no se enreda. Carga rápida hasta 100 W con un cargador compatible y resiste más de 25.000 dobleces según el fabricante.",specs:{"Marca":"Anker","Potencia":"Hasta 100 W","Material":"Silicona","Vida útil":"25.000 dobleces"}},
+ {id:"ug-revodok105",cat:"hubs",brand:"Ugreen",type:"charger",name:"UGREEN Revodok 105 Hub USB-C 5 en 1",sub:"HDMI 4K · USB-A · carga 100 W",price:259,old:299,col:B,cols:["#8a8f99"],img:"https://www.ugreen.com/cdn/shop/files/d58b8b7b3297da241853c06e39910c30.png?v=1765973023&width=900",desc:"Convierte el único puerto USB-C de tu laptop en cinco: pantalla HDMI 4K, tres puertos USB-A y carga de paso de 100 W. Cuerpo de aluminio de 58 g.",specs:{"Marca":"UGREEN","Puertos":"HDMI 4K@30Hz, USB-C PD 100 W, 1× USB-A 3.0, 2× USB-A 2.0","Material":"Aluminio","Peso":"58 g"}},
+ {id:"ug-hdmi",cat:"adaptadores",brand:"Ugreen",type:"cable",name:"UGREEN Cable USB-C a HDMI 4K@60Hz",sub:"Trenzado · para laptop, TV y proyector",price:139,col:B,cols:["#5b6170"],img:"https://www.ugreen.com/cdn/shop/files/cd44d135450e651d7d712b419abf637b.webp?v=1772094191&width=900",desc:"Conecta tu laptop, tablet o celular con USB-C a un televisor, monitor o proyector con imagen 4K a 60 Hz. Cable trenzado y conectores de aluminio.",specs:{"Marca":"UGREEN","Resolución":"4K@60Hz (2K@120Hz)","Conectores":"USB-C a HDMI","Cable":"Trenzado"}},
+ {id:"bs-magpro",cat:"soportes",brand:"Baseus",type:"holder",name:"Baseus MagPro Soporte magnético para auto",sub:"Rejilla de aire · giro 360°",price:169,old:189,col:B,cols:["#1b1e24"],img:"https://www.baseus.com/cdn/shop/files/Baseus_MagPro_Magnetic_Car_Vent_Mount_1_front_side.jpg?v=1706608585",desc:"Soporte metálico que se engancha a la rejilla del aire y sujeta el celular con imanes. Gira 360° para verlo en vertical u horizontal.",specs:{"Marca":"Baseus","Montaje":"Rejilla de aire (gancho 32 mm)","Rotación":"360°","Compatibilidad":"iPhone con MagSafe; otros con anillo metálico"}},
+ {id:"ak-zolo10k",cat:"otros",brand:"Anker",type:"powerbank",name:"Anker Zolo Power Bank 10.000 mAh",sub:"Cable USB-C integrado · 30 W",price:229,col:B,cols:["#1b1e24"],img:"https://cdn.shopify.com/s/files/1/0831/7042/7131/files/A1689021_Rich_image_ND01_no_copy_2400x3000px_V1_ac8c0bfd-26ca-44f5-b2ed-2b6d312642b9.png?v=1790582671&width=900",desc:"Batería portátil con el cable USB-C incorporado, así no tienes que cargar otro cable. Carga tu celular hasta 30 W.",specs:{"Marca":"Anker","Capacidad":"10.000 mAh","Salida":"Hasta 30 W","Cable":"USB-C integrado"}},
+ {id:"pb20",cat:"otros",brand:"Genérico",type:"powerbank",name:"Power Bank 20.000 mAh Pro",sub:"Pantalla digital · 65W",price:289,old:349,col:G,cols:["#1b1e24","#e9ecf1"],specs:{"Capacidad":"20.000 mAh","Potencia":"65 W máx.","Puertos":"2× USB-C, 1× USB-A","Peso":"380 g"}},
+ {id:"pbmag",cat:"otros",brand:"Genérico",type:"powerbank",name:"Power Bank magnético 5.000 mAh",sub:"Se adhiere a tu iPhone",price:179,old:209,col:B,cols:["#e9ecf1","#A8E63B"],specs:{"Capacidad":"5.000 mAh","Carga":"Magnética 15 W"}},
+ {id:"pb10",cat:"otros",brand:"Genérico",type:"powerbank",name:"Power Bank 10.000 mAh Slim",sub:"Compacto · 22.5W",price:149,col:B,cols:["#1b1e24","#0B3BD1"],specs:{"Capacidad":"10.000 mAh","Potencia":"22,5 W"}},
+ {id:"gan65",cat:"cargadores",brand:"Genérico",type:"charger",name:"Cargador GaN 65W",sub:"3 puertos · laptop y celular",price:219,old:259,col:B,cols:["#f4f6fa","#1b1e24"],specs:{"Potencia":"65 W","Tecnología":"GaN","Puertos":"2× USB-C, 1× USB-A"}},
+ {id:"mag15",cat:"cargadores",brand:"Genérico",type:"magsafe",name:"Cargador magnético 15W",sub:"Inalámbrico · MagSafe",price:129,col:B,cols:["#f4f6fa","#1b1e24"],isNew:1,specs:{"Potencia":"15 W","Tipo":"Inalámbrico magnético"}},
+ {id:"gan20",cat:"cargadores",brand:"Genérico",type:"charger",name:"Cargador rápido 20W",sub:"USB-C · iPhone y Android",price:79,col:G,cols:["#f4f6fa"],specs:{"Potencia":"20 W","Puerto":"USB-C PD"}},
+ {id:"cc100",cat:"cables",brand:"Genérico",type:"cable",name:"Cable USB-C 100W",sub:"Trenzado · 1,5 m",price:59,old:75,col:B,cols:["#1b1e24","#0B3BD1"],specs:{"Potencia":"100 W","Largo":"1,5 m"}},
+ {id:"cl",cat:"cables",brand:"Genérico",type:"cable",name:"Cable USB-C a Lightning",sub:"Carga rápida · 1 m",price:49,col:G,cols:["#f4f6fa"],specs:{"Largo":"1 m"}},
+ {id:"tws",cat:"otros",brand:"Genérico",type:"earbuds",name:"Audífonos ANC",sub:"Cancelación de ruido · 30 h",price:259,old:319,col:B,cols:["#f4f6fa","#1b1e24"],specs:{"Bluetooth":"5.3","Batería":"30 h con estuche","Cancelación":"Activa (ANC)"}},
+ {id:"spk",cat:"otros",brand:"Genérico",type:"speaker",name:"Parlante portátil",sub:"Resistente al agua · 12 h",price:199,col:G,cols:["#1b1e24","#A8E63B"],isNew:1,specs:{"Potencia":"10 W","Batería":"12 h","Resistencia":"IPX6"}},
+ {id:"sw",cat:"otros",brand:"Genérico",type:"watch",name:"Smartwatch deportivo",sub:"AMOLED · 7 días",price:299,old:369,col:G,cols:["#1b1e24","#e9ecf1"],specs:{"Pantalla":"1,8\" AMOLED","Batería":"Hasta 7 días"}},
+ {id:"hold",cat:"soportes",brand:"Genérico",type:"holder",name:"Soporte magnético para auto",sub:"Rejilla · 360°",price:69,col:B,cols:["#1b1e24"],specs:{"Montaje":"Rejilla","Rotación":"360°"}},
+ {id:"desk",cat:"soportes",brand:"Genérico",type:"holder",name:"Soporte de escritorio",sub:"Aluminio · ajustable",price:89,col:G,cols:["#c9d0da","#1b1e24"],specs:{"Material":"Aluminio"}}
 ];
+const BRANDS=[...new Set(P.map(p=>p.brand))].sort((a,b)=>(a==="Genérico")-(b==="Genérico")||a.localeCompare(b));
+const slug=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const bOf=sl=>BRANDS.find(b=>slug(b)===sl);
+const brandsIn=c=>BRANDS.filter(b=>P.some(p=>p.cat===c&&p.brand===b));
 const MENU=[
- {t:'Black Friday <span class="hot">●</span>',h:"#ofertas",g:[["Ofertas",["Ofertas de la semana","Combos","Liquidación"]]],p:P.filter(p=>p.old).slice(0,4)},
- {t:"Power banks",h:"#catalogo-carga",g:[["Por capacidad",["5.000 mAh","10.000 mAh","20.000 mAh"]],["Por uso",["Magnéticos","Para laptop"]]],p:P.filter(p=>p.cat==="carga")},
- {t:"Cargadores",h:"#catalogo-cargadores",g:[["Por tipo",["GaN","Inalámbricos","De pared"]],["Por potencia",["20W","65W"]]],p:P.filter(p=>p.cat==="cargadores")},
- {t:"Cables",h:"#catalogo-cables",g:[["Por conector",["USB-C","Lightning"]],["Por largo",["1 m","1,5 m"]]],p:P.filter(p=>p.cat==="cables")},
- {t:"Audio",h:"#catalogo-audio",g:[["Audio",["Audífonos","Parlantes"]]],p:P.filter(p=>p.cat==="audio")},
- {t:"Accesorios",h:"#catalogo-accesorios",g:[["Accesorios",["Soportes","Smartwatch"]]],p:P.filter(p=>["accesorios","wearables"].includes(p.cat))},
+ {t:'Ofertas <span class="hot">●</span>',h:"#ofertas",g:[["Ofertas por marca",BRANDS.filter(b=>P.some(p=>p.old&&p.brand===b)).map(b=>[b,"#ofertas?m="+slug(b)])]],p:P.filter(p=>p.old).slice(0,4)},
+ ...CATS.map(c=>({t:c.name,h:"#catalogo-"+c.id,g:[["Por marca",brandsIn(c.id).map(b=>[b,"#catalogo-"+c.id+"?m="+slug(b)])]],p:P.filter(p=>p.cat===c.id)})),
  {t:"Soporte",h:"#contacto",g:[],p:[]}
 ];
-document.getElementById("nav").innerHTML=MENU.map(m=>`<div><a href="${m.h}">${m.t}</a>${m.p.length?`<div class="mega"><div>${m.g.map(([h,l])=>`<h4>${h}</h4><ul>${l.map(x=>`<li><a href="${m.h}">${x}</a></li>`).join("")}</ul>`).join("")}<a class="btn ghost" href="${m.h}" style="padding:8px 16px">Ver todo</a></div><div class="prods">${m.p.slice(0,4).map(p=>`<a href="#producto-${p.id}"><span class="th">${art(p.type,p.col)}</span><span><b>${p.name}</b><small>${fmt(p.price)}</small></span></a>`).join("")}</div></div>`:""}</div>`).join("");
+document.getElementById("nav").innerHTML=MENU.map(m=>`<div><a href="${m.h}">${m.t}</a>${m.p.length?`<div class="mega"><div>${m.g.map(([h,l])=>`<h4>${h}</h4><ul>${l.map(([x,u])=>`<li><a href="${u}">${x}</a></li>`).join("")}</ul>`).join("")}<a class="btn ghost" href="${m.h}" style="padding:8px 16px">Ver todo</a></div><div class="prods">${m.p.slice(0,4).map(p=>`<a href="#producto-${p.id}"><span class="th">${pic(p)}</span><span><b>${p.name}</b><small>${fmt(p.price)}</small></span></a>`).join("")}</div></div>`:""}</div>`).join("");
 
+function pic(p,col){const a=art(p.type,col||p.col);return p.img?`<img class="pimg" src="${p.img}" alt="${p.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.insertAdjacentHTML('afterend',this.dataset.f);this.remove()" data-f="${a.replace(/"/g,"&quot;")}">`:a}
+const COLN={"#1b1e24":"Negro","#e9ecf1":"Blanco","#f4f6fa":"Blanco","#0b3bd1":"Azul","#a8e63b":"Verde","#c9d0da":"Plata","#8a8f99":"Gris","#5b6170":"Gris oscuro"};
+const colName=c=>COLN[(c||"").toLowerCase()]||"Único";
+const waOpen=t=>{const a=document.createElement("a");a.href="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()};
+let selCol=null;
 let cart=[];try{cart=JSON.parse(localStorage.getItem("em-cart")||"[]")}catch(e){}
+if(!Array.isArray(cart))cart=[];
+cart=cart.filter(l=>l&&P.some(p=>p.id===l.id)&&l.q>0).map(l=>{const p=P.find(x=>x.id===l.id);return {id:l.id,q:Math.min(99,Math.floor(l.q)),c:p.cols.includes(l.c)?l.c:p.cols[0]}});
 const save=()=>{try{localStorage.setItem("em-cart",JSON.stringify(cart))}catch(e){}renderCart()};
-function add(id,q=1){const l=cart.find(x=>x.id===id);l?l.q+=q:cart.push({id,q});save();toast("Agregado al carrito")}
+function add(id,q=1,c){const p=P.find(x=>x.id===id);c=c||p.cols[0];const l=cart.find(x=>x.id===id&&x.c===c);l?l.q=Math.min(99,l.q+q):cart.push({id,q,c});save();const b=document.getElementById("cartCount");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");toast("Agregado al carrito: "+p.name)}
+const subtotal=()=>cart.reduce((s,l)=>s+P.find(p=>p.id===l.id).price*l.q,0);
+function orderText(){const s=subtotal();return "Hola Emart, quiero hacer este pedido:\n"+cart.map(l=>{const p=P.find(x=>x.id===l.id);return `• ${l.q} × ${p.name}${p.cols.length>1?" ("+colName(l.c)+")":""}: ${fmt(p.price*l.q)}`}).join("\n")+`\n\nSubtotal: ${fmt(s)}\nEnvío: ${s>=ENVIO_GRATIS?"gratis":"por confirmar"}\nMi ciudad: `}
 function toast(t){const el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,1800)}
 function renderCart(){
  const n=cart.reduce((a,b)=>a+b.q,0),b=document.getElementById("cartCount");b.textContent=n;b.hidden=!n;
  const Ls=document.getElementById("lines"),T=document.getElementById("tot");
  if(!cart.length){Ls.innerHTML='<div class="empty">Tu carrito está vacío.</div>';T.innerHTML='<a class="btn" href="#catalogo" data-close>Ver productos</a>';return}
- let s=0;Ls.innerHTML=cart.map(l=>{const p=P.find(x=>x.id===l.id);s+=p.price*l.q;return `<div class="line"><div class="th">${art(p.type,p.col)}</div><div><b style="font-size:14px;font-weight:600">${p.name}</b><br><small>${fmt(p.price)}</small><br><span class="qty" style="margin-top:6px;background:var(--bg)"><button data-dec="${p.id}" aria-label="Quitar uno" type="button">−</button><span>${l.q}</span><button data-inc="${p.id}" aria-label="Agregar uno" type="button">+</button></span></div><b style="font-weight:600">${fmt(p.price*l.q)}</b></div>`}).join("");
- T.innerHTML=`<div class="row"><span>Subtotal</span><b>${fmt(s)}</b></div><div class="row" style="color:var(--muted);font-size:13px"><span>Envío</span><span>${s>=300?"Gratis":"Se calcula al confirmar"}</span></div><button class="btn blue" id="checkoutWa" type="button">Finalizar pedido por WhatsApp</button>`;
+ let s=0;Ls.innerHTML=cart.map((l,i)=>{const p=P.find(x=>x.id===l.id);s+=p.price*l.q;return `<div class="line" style="animation-delay:${Math.min(i,6)*40}ms"><a class="th" href="#producto-${p.id}" data-close aria-label="${p.name}">${pic(p)}</a><div><a href="#producto-${p.id}" data-close><b style="font-size:14px;font-weight:600">${p.name}</b></a>${p.cols.length>1?`<span class="col">Color: ${colName(l.c)}</span>`:""}<small>${fmt(p.price)}</small><br><span class="qty" style="margin-top:6px;background:var(--bg)"><button data-dec="${i}" aria-label="Quitar uno" type="button">−</button><span>${l.q}</span><button data-inc="${i}" aria-label="Agregar uno" type="button">+</button></span></div><b style="font-weight:600">${fmt(p.price*l.q)}</b></div>`}).join("");
+ T.innerHTML=`<div class="row"><span>Subtotal</span><b>${fmt(s)}</b></div><div class="row" style="color:var(--muted);font-size:13px"><span>Envío</span><span>${s>=ENVIO_GRATIS?"Gratis":"Gratis desde "+fmt(ENVIO_GRATIS)}</span></div><button class="btn blue" id="checkoutWa" type="button">Finalizar pedido por WhatsApp</button>`;
 }
 const pct=p=>Math.round((1-p.price/p.old)*100);
-const card=p=>`<article class="card"><a class="img" href="#producto-${p.id}">${p.old?`<span class="save">Ahorra ${pct(p)}%</span>`:p.isNew?`<span class="save new">Nuevo</span>`:""}${art(p.type,p.col)}<span class="ph" style="right:auto;left:14px;bottom:14px">Foto</span></a><button class="quick" data-add="${p.id}" type="button">${p.cols.length>1?"Elige opciones":"Agregar"}</button><div class="swatches">${p.cols.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="meta"><a href="#producto-${p.id}"><h3>${p.name}</h3><span class="sub">${p.sub}</span></a><div class="price"><b>${fmt(p.price)}</b>${p.old?`<s>${fmt(p.old)}</s>`:""}</div></div></article>`;
+const card=p=>`<article class="card reveal"><a class="img" href="#producto-${p.id}">${p.old?`<span class="save">Ahorra ${pct(p)}%</span>`:p.isNew?`<span class="save new">Nuevo</span>`:""}${pic(p)}${p.img?"":`<span class="ph" style="right:auto;left:14px;bottom:14px">Foto</span>`}</a>${p.cols.length>1?`<a class="quick" href="#producto-${p.id}">Elige color</a>`:`<button class="quick" data-add="${p.id}" type="button">Agregar</button>`}<div class="swatches">${p.cols.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="meta"><a href="#producto-${p.id}"><span class="brand">${p.brand}</span><h3>${p.name}</h3><span class="sub">${p.sub}</span></a><div class="price"><b>${fmt(p.price)}</b>${p.old?`<s>${fmt(p.old)}</s>`:""}</div></div></article>`;
 // quick button must sit inside .img for positioning:
-const cardH=p=>card(p).replace('</a><button class="quick"','<button class="quick"').replace('</button><div class="swatches">','</button></a><div class="swatches">');
+const cardH=p=>{const h=card(p);const k=h.indexOf('</a>',h.indexOf('class="img"'));const q=h.indexOf('<div class="swatches">');return h.slice(0,k)+h.slice(k+4,q).replace(/<a class="quick"([^>]*)>(.*?)<\/a>/,'<span class="quick" role="presentation">$2</span>')+'</a>'+h.slice(q)};
 const rail=(id,items,cls="")=>`<div class="rail ${cls}" id="${id}">${items.map(cardH).join("")}</div>`;
 
 const SLIDES=[
- {c:"s1",tag:"Black Friday · hasta 30%",h:"Energía para todo tu día.",p:"Power banks y cargadores de carga rápida con los mejores precios del año.",cta:"Comprar ahora",href:"#ofertas",a:art("powerbank",G)},
+ {c:"s1",tag:"Ofertas de Navidad",h:"Energía para todo tu día.",p:"Power banks y cargadores de carga rápida con los mejores precios del año.",cta:"Comprar ahora",href:"#ofertas",a:art("powerbank",G)},
  {c:"s2",tag:"Nuevo",h:"Carga magnética, sin cables.",p:"Pega, carga y sigue. El nuevo cargador magnético de 15W para tu iPhone.",cta:"Conocer más",href:"#producto-mag15",a:art("magsafe",B)},
  {c:"s3",tag:"Serie Audio",h:"Tu música, sin ruido.",p:"Audífonos con cancelación activa de ruido y 30 horas de batería.",cta:"Conocer más",href:"#producto-tws",a:art("earbuds",B)}
 ];
@@ -398,53 +511,65 @@ function home(){
  return `<section class="hero"><div class="slides">${SLIDES.map((s,i)=>`<div class="slide ${s.c} ${i?"":"on"}"><div class="bg"></div><div class="wrap"><div><span class="chip">${s.tag}</span>${i?`<h2>${s.h}</h2>`:`<h1>${s.h}</h1>`}<p>${s.p}</p><a class="btn" href="${s.href}">${s.cta}</a></div><div class="art">${s.a}<span class="ph">Imagen de banner</span></div></div></div>`).join("")}</div>
  <div class="hero-ctrl">${SLIDES.map((_,i)=>`<button class="dot ${i?"":"on"}" data-slide="${i}" aria-label="Diapositiva ${i+1}" type="button"></button>`).join("")}<button class="pp" id="pp" aria-label="Pausar" type="button">❚❚</button></div></section>
 
- <section class="sec"><div class="wrap"><h2 class="sec-title">Mejores selecciones</h2>
+ <section class="sec"><div class="wrap"><h2 class="sec-title reveal">Mejores selecciones</h2>
   <div class="picks">
    <div class="feature"><div class="scene">${art("powerbank",G)}${art("charger",B)}${art("watch",G)}${art("cable",B)}${art("earbuds",B)}${art("magsafe",G)}</div><span class="cap">Todo lo que necesitas para cargar<small>Imagen de ambiente (foto real de Emart)</small></span><span class="ph">Foto</span></div>
    <div class="side-rail"><div class="rail-nav"><button data-rail="r1" data-dir="-1" aria-label="Anterior" type="button">‹</button><button data-rail="r1" data-dir="1" aria-label="Siguiente" type="button">›</button></div>${rail("r1",P.filter(p=>p.old),"one")}</div>
   </div></div></section>
 
- <section class="sec" style="padding-top:0"><div class="wrap"><h2 class="sec-title">Comprar por categorías</h2>
+ <section class="sec" style="padding-top:0"><div class="wrap"><h2 class="sec-title reveal">Comprar por categorías</h2>
   <div class="tabs" id="homeCats">${CATS.map((c,i)=>`<button class="${i?"":"on"}" data-hc="${c.id}" type="button">${c.name}</button>`).join("")}</div>
-  <div id="homeCatRail">${rail("r2",P.filter(p=>p.cat==="carga").concat(P.filter(p=>p.cat==="cargadores")).slice(0,6))}</div>
-  <div class="center"><a class="btn ghost" id="viewAll" href="#catalogo-carga">Ver todo</a></div></div></section>
+  <div id="homeCatRail">${rail("r2",P.filter(p=>p.cat===CATS[0].id))}</div>
+  <div class="center"><a class="btn ghost" id="viewAll" href="#catalogo-${CATS[0].id}">Ver todo</a></div></div></section>
 
- <section class="sec" style="padding-top:0"><div class="wrap"><h2 class="sec-title">Destacado en</h2><div class="press">
-  ${[["TB","TecnoBolivia","“Emart trae gadgets de carga rápida a precios accesibles, con atención de verdad.”"],["GA","Gadget Andino","“El power bank con pantalla es de lo mejor que probé este año.”"],["RV","Reviews Bolivia","“Entregas rápidas y productos bien probados antes de venderlos.”"],["CT","Ciudad Tech","“Un solo cargador GaN reemplazó todos los cargadores de mi escritorio.”"]].map(([a,n,t])=>`<div class="pcard"><div class="who"><span class="av">${a}</span>${n}</div><p>${t}</p><small style="color:var(--muted);font-size:11px;margin-top:auto">Medio de ejemplo</small></div>`).join("")}
+ <section class="sec" style="padding-top:0"><div class="wrap"><h2 class="sec-title reveal">Marcas que trabajamos</h2><div class="brands">
+  ${BRANDS.filter(b=>b!=="Genérico").map(b=>{const n=P.filter(p=>p.brand===b).length;return `<a class="bcard reveal" href="#catalogo?m=${slug(b)}"><b>${b}</b><p>${[...new Set(P.filter(p=>p.brand===b).map(p=>CATS.find(c=>c.id===p.cat).name))].join(" · ")}</p><span>Ver ${n} producto${n>1?"s":""} →</span></a>`}).join("")}
  </div></div></section>
 
- <section class="sec" style="padding-top:0"><div class="wrap"><h2 class="sec-title">¿Por qué Emart?</h2><div class="why">
-  ${[["Máximo rendimiento.","Alta capacidad, carga rápida y distribución inteligente de energía. Todo por la eficiencia.","charger"],["Estética única.","Gadgets compactos, con materiales premium y acabados que combinan con tu estilo.","powerbank"],["Fácil de usar y práctico.","Compatible con lo que ya tienes. Te asesoramos por WhatsApp para elegir bien.","magsafe"],["Súper calidad.","Cada producto pasa control de calidad y tiene garantía real.","watch"]].map(([h,p,i])=>`<div class="wcard"><div class="txt"><span class="accent"></span><h3>${h}</h3><p>${p}</p></div><div class="art">${art(i,G)}<span class="ph">Foto de producto</span></div></div>`).join("")}
+ <section class="sec" style="padding-top:0"><div class="wrap"><h2 class="sec-title reveal">¿Por qué Emart?</h2><div class="why">
+  ${[["Máximo rendimiento.","Alta capacidad, carga rápida y distribución inteligente de energía. Todo por la eficiencia.","charger"],["Estética única.","Gadgets compactos, con materiales premium y acabados que combinan con tu estilo.","powerbank"],["Fácil de usar y práctico.","Compatible con lo que ya tienes. Te asesoramos por WhatsApp para elegir bien.","magsafe"],["Súper calidad.","Cada producto pasa control de calidad y tiene garantía real.","watch"]].map(([h,p,i])=>`<div class="wcard reveal"><div class="txt"><span class="accent"></span><h3>${h}</h3><p>${p}</p></div><div class="art">${art(i,G)}<span class="ph">Foto de producto</span></div></div>`).join("")}
  </div></div></section>
 
  <section class="sec" style="padding-top:0"><div class="wrap"><div class="video"><span class="play">▶</span><span class="cap">Conoce Emart · video de marca</span><span class="ph" style="background:rgba(255,255,255,.14);color:#dfe3ea">Video del cliente</span></div></div></section>`;
 }
+let selB=new Set();
+function listFor(cat,offers,q){return P.filter(p=>(!cat||q||p.cat===cat)&&(!offers||p.old)&&(!selB.size||selB.has(p.brand))&&(!q||norm(p.name+" "+p.sub+" "+p.brand+" "+(CATS.find(c=>c.id===p.cat)||{}).name).includes(q)))}
+const norm=t=>slug(t).replace(/\s+/g,"");
+const mq=()=>selB.size?"?m="+[...selB].map(slug).join(","):"";
+function bfil(cat,offers){
+ const base=P.filter(p=>(!cat||p.cat===cat)&&(!offers||p.old));
+ const bs=BRANDS.filter(b=>base.some(p=>p.brand===b));
+ return `<div class="bfil" id="bfil" role="group" aria-label="Filtrar por marca"><span>Marca:</span>${bs.map(b=>`<button class="bchip" type="button" data-brand="${b}" aria-pressed="${selB.has(b)}">${b} <small>${base.filter(p=>p.brand===b).length}</small></button>`).join("")}${selB.size?`<button class="bclear" type="button" id="bclear">Quitar filtro</button>`:""}</div>`;
+}
 function catalog(cat,offers){
- const list=P.filter(p=>(!cat||p.cat===cat)&&(!offers||p.old));
- const title=offers?"Black Friday":cat?CATS.find(c=>c.id===cat).name:"Todos los productos";
+ if(cat&&!CATS.some(c=>c.id===cat))cat="";
+ const list=listFor(cat,offers);
+ const title=offers?"Ofertas":cat?CATS.find(c=>c.id===cat).name:"Todos los productos";
  return `<section class="sec page"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a> / ${title}</div><h1 style="font-size:clamp(30px,3.4vw,44px)">${title}</h1>
- <div class="toolbar"><div class="pills"><a class="pill ${!cat&&!offers?"on":""}" href="#catalogo">Todo</a>${CATS.map(c=>`<a class="pill ${cat===c.id?"on":""}" href="#catalogo-${c.id}">${c.name}</a>`).join("")}<a class="pill ${offers?"on":""}" href="#ofertas">Ofertas</a></div>
- <span style="display:flex;gap:12px;align-items:center"><span style="color:var(--muted);font-size:13px" id="cnt">${list.length} productos</span><select id="sort" aria-label="Ordenar"><option value="">Destacados</option><option value="a">Precio: menor a mayor</option><option value="d">Precio: mayor a menor</option></select></span></div>
- <div class="grid" id="cgrid">${list.map(cardH).join("")}</div></div></section>`;
+ <div class="toolbar"><div class="pills"><a class="pill ${!cat&&!offers?"on":""}" href="#catalogo${mq()}">Todo</a>${CATS.map(c=>`<a class="pill ${cat===c.id?"on":""}" href="#catalogo-${c.id}${mq()}">${c.name}</a>`).join("")}<a class="pill ${offers?"on":""}" href="#ofertas${mq()}">Ofertas</a></div>
+ <span style="display:flex;gap:12px;align-items:center"><span style="color:var(--muted);font-size:13px" id="cnt" aria-live="polite">${list.length} productos</span><select id="sort" aria-label="Ordenar"><option value="">Destacados</option><option value="a">Precio: menor a mayor</option><option value="d">Precio: mayor a menor</option></select></span></div>
+ ${bfil(cat,offers)}
+ <div class="grid" id="cgrid" data-cat="${cat}" data-offers="${offers?1:""}">${list.length?list.map(cardH).join(""):'<div class="empty" style="grid-column:1/-1">No hay productos de esa marca aquí. Prueba otra marca o quita el filtro.</div>'}</div></div></section>`;
 }
 function product(id){
  const p=P.find(x=>x.id===id);if(!p)return catalog();
  const rel=P.filter(x=>x.id!==p.id&&x.cat===p.cat).concat(P.filter(x=>x.cat!==p.cat)).slice(0,8);
- return `<section class="sec page"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a> / <a href="#catalogo-${p.cat}">${CATS.find(c=>c.id===p.cat).name}</a> / ${p.name}</div>
- <div class="pd"><div><div class="gal">${p.old?`<span class="save">Ahorra ${pct(p)}%</span>`:""}${art(p.type,p.col)}<span class="ph">Foto principal</span></div><div class="thumbs"><div class="on">${art(p.type,p.col)}</div><div>${art(p.type,p.col===B?G:B)}</div><div>${art(p.type,"#9aa3b1")}</div></div></div>
- <div><h1>${p.name}</h1><p class="lead">${p.sub}. Descripción de ejemplo: accesorio pensado para el uso diario, resistente y compatible con la mayoría de celulares y laptops actuales.</p>
- <div class="pprice"><b>${fmt(p.price)}</b>${p.old?`<s>${fmt(p.old)}</s><span class="save" style="position:static">Ahorra ${pct(p)}%</span>`:""}</div>
- <div class="opt"><h4>Color</h4><div class="swatches" style="padding:0">${p.cols.map((c,i)=>`<i style="background:${c};width:28px;height:28px;${i?"":"box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)"}"></i>`).join("")}</div></div>
+ return `<section class="sec page"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a> / <a href="#catalogo-${p.cat}">${CATS.find(c=>c.id===p.cat).name}</a> / <a href="#catalogo-${p.cat}?m=${slug(p.brand)}">${p.brand}</a> / ${p.name}</div>
+ <div class="pd"><div><div class="gal">${p.old?`<span class="save">Ahorra ${pct(p)}%</span>`:""}${pic(p)}${p.img?"":`<span class="ph">Foto principal</span>`}</div>${p.img?"":`<div class="thumbs"><div class="on" data-thumb>${art(p.type,p.col)}</div><div data-thumb>${art(p.type,p.col===B?G:B)}</div><div data-thumb>${art(p.type,"#9aa3b1")}</div></div>`}</div>
+ <div><span class="brand">${p.brand}</span><h1>${p.name}</h1>
+ <div class="pprice" style="margin-top:12px"><b>${fmt(p.price)}</b>${p.old?`<s>${fmt(p.old)}</s><span class="save" style="position:static">Ahorra ${pct(p)}%</span>`:""}</div>
+ <div class="opt"><h4>Color: <b id="colLbl">${colName(p.cols[0])}</b></h4><div class="swatches" style="padding:0;gap:12px" role="group" aria-label="Color">${p.cols.map((c,i)=>`<button class="cswatch" type="button" data-col="${c}" aria-pressed="${!i}" aria-label="${colName(c)}" style="background:${c}"></button>`).join("")}</div></div>
  <div class="opt"><h4>Cantidad</h4><span class="qty"><button id="qm" aria-label="Menos" type="button">−</button><span id="qv">1</span><button id="qp" aria-label="Más" type="button">+</button></span></div>
  <div class="buy"><button class="btn" id="addPd" data-id="${p.id}" type="button">Agregar al carrito</button><button class="btn blue" id="askWa" type="button">Comprar por WhatsApp</button></div>
- <div class="note">Entrega en el día en tu ciudad y envíos nacionales. Garantía de ejemplo: 6 meses.</div>
+ <div class="note">Envío gratis desde ${fmt(ENVIO_GRATIS)}. Entrega en el día en la ciudad y envíos a toda Bolivia. Garantía por defectos de fábrica.</div>
+ <p class="lead" style="margin-top:20px">${p.desc||p.sub+". Descripción de ejemplo: accesorio pensado para el uso diario, resistente y compatible con la mayoría de celulares y laptops actuales."}</p>
  <table class="spec"><tbody>${Object.entries(p.specs).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</tbody></table></div></div></div></section>
- <section class="sec" style="padding-top:0"><div class="wrap"><h2 class="sec-title">También te puede interesar</h2>${rail("r3",rel)}</div></section>`;
+ <section class="sec" style="padding-top:0"><div class="wrap"><h2 class="sec-title reveal">También te puede interesar</h2>${rail("r3",rel)}</div></section>`;
 }
 function contact(){
  return `<section class="sec page"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a> / Soporte</div><h1 style="font-size:clamp(30px,3.4vw,44px);margin-bottom:28px">Soporte y contacto</h1>
  <div class="contact"><div class="cbox"><div><b>WhatsApp</b><small>+591 7XXXXXXX (ejemplo)</small></div><div><b>Dirección</b><small>Por confirmar con el cliente, Bolivia</small></div><div><b>Horario</b><small>Lun a Sáb, 9:00 a 19:00 (ejemplo)</small></div></div>
- <form class="cbox" id="cform"><div class="fld"><label for="cn">Nombre</label><input id="cn"></div><div class="fld"><label for="cp">WhatsApp o correo</label><input id="cp"></div><div class="fld"><label for="cm">Mensaje</label><textarea id="cm" rows="4"></textarea></div><button class="btn blue" type="submit" style="justify-self:start">Enviar</button></form></div>
+ <form class="cbox" id="cform" novalidate><div class="fld"><label for="cn">Nombre</label><input id="cn" autocomplete="name" aria-describedby="cnE"><span class="err" id="cnE"></span></div><div class="fld"><label for="cp">WhatsApp o correo</label><input id="cp" autocomplete="tel" aria-describedby="cpE"><span class="err" id="cpE"></span></div><div class="fld"><label for="cm">Mensaje</label><textarea id="cm" rows="4" aria-describedby="cmE"></textarea><span class="err" id="cmE"></span></div><button class="btn blue" type="submit" style="justify-self:start">Enviar por WhatsApp</button></form></div>
  <div class="faq" style="margin-top:48px;max-width:760px"><h2 style="font-size:26px">Preguntas frecuentes</h2>
  <details open><summary>¿Hacen envíos a todo el país?</summary><p>Ejemplo: entregas en el día en la ciudad y envíos nacionales en 24 a 72 horas.</p></details>
  <details><summary>¿Qué métodos de pago aceptan?</summary><p>Ejemplo: QR, transferencia, Tigo Money, tarjeta y efectivo contra entrega.</p></details>
@@ -454,42 +579,77 @@ function contact(){
 const view=document.getElementById("view");let paused=false,cur=0;
 function go(i){const s=document.querySelectorAll(".slide");if(!s.length)return;cur=(i+s.length)%s.length;s.forEach((e,k)=>e.classList.toggle("on",k===cur));document.querySelectorAll(".dot").forEach((e,k)=>e.classList.toggle("on",k===cur))}
 function route(){
- const h=(location.hash||"#inicio").slice(1);
- view.innerHTML=h.startsWith("producto-")?product(h.slice(9)):h.startsWith("catalogo")?catalog(h.split("-")[1]||""):h==="ofertas"?catalog("",true):h==="contacto"?contact():home();
- document.getElementById("nav").classList.remove("open");cur=0;window.scrollTo(0,0);
- const qv=document.getElementById("q").value.trim().toLowerCase();if(qv&&document.getElementById("cgrid"))filterSearch(qv);
+ const [h0,qs]=(location.hash||"#inicio").slice(1).split("?"),h=h0||"inicio";
+ const m=new URLSearchParams(qs||"").get("m");selB=new Set((m||"").split(",").map(bOf).filter(Boolean));
+ view.innerHTML=h.startsWith("producto-")?product(h.slice(9)):h.startsWith("catalogo")?catalog(h.slice(9)):h==="ofertas"?catalog("",true):h==="contacto"?contact():home();
+ setMenu(false);cur=0;selCol=null;window.scrollTo(0,0);reveal();
+ const qv=document.getElementById("q").value.trim();if(qv&&document.getElementById("cgrid"))filterSearch(qv);
 }
-function filterSearch(q){const g=document.getElementById("cgrid");const l=P.filter(p=>(p.name+p.sub).toLowerCase().includes(q));g.innerHTML=l.length?l.map(cardH).join(""):'<div class="empty" style="grid-column:1/-1">Sin resultados.</div>';document.getElementById("cnt").textContent=l.length+" productos"}
+function filterSearch(q){const g=document.getElementById("cgrid");const l=listFor(g.dataset.cat,!!g.dataset.offers,norm(q));g.innerHTML=l.length?l.map(cardH).join(""):'<div class="empty" style="grid-column:1/-1">Sin resultados. Prueba con otra palabra o quita el filtro de marca.</div>';document.getElementById("cnt").textContent=l.length+" productos";reveal(g)}
 window.addEventListener("hashchange",route);
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty("--d",Math.min(k++,6)*55+"ms");e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.08}):null;
+function reveal(root=document){root.querySelectorAll(".reveal:not(.in)").forEach(el=>io?io.observe(el):el.classList.add("in"))}
+function setMenu(o){const n=document.getElementById("nav"),b=document.getElementById("menuBtn");n.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú")}
+function refreshCatalog(){
+ const g=document.getElementById("cgrid");if(!g)return;const cat=g.dataset.cat,off=!!g.dataset.offers;
+ const base=off?"ofertas":"catalogo"+(cat?"-"+cat:"");
+ history.replaceState(null,"","#"+base+mq());document.querySelectorAll(".pills .pill").forEach(a=>a.href=a.getAttribute("href").split("?")[0]+mq());
+ document.getElementById("bfil").outerHTML=bfil(cat,off);
+ const q=document.getElementById("q").value.trim();const l=listFor(cat,off,q?norm(q):"");
+ g.innerHTML=l.length?l.map(cardH).join(""):'<div class="empty" style="grid-column:1/-1">No hay productos de esa marca aquí. Prueba otra marca o quita el filtro.</div>';
+ document.getElementById("cnt").textContent=l.length+" productos";reveal(g);const so=document.getElementById("sort");if(so&&so.value)so.dispatchEvent(new Event("input",{bubbles:true}));
+}
 setInterval(()=>{if(!paused&&!document.hidden)go(cur+1)},6000);
 
 document.addEventListener("click",e=>{
- const t=e.target.closest("button,a");if(!t)return;
+ const t=e.target.closest("button,a,[data-thumb]");if(!t)return;
  if(t.dataset.add){e.preventDefault();add(t.dataset.add)}
- if(t.dataset.inc){cart.find(x=>x.id===t.dataset.inc).q++;save()}
- if(t.dataset.dec){const l=cart.find(x=>x.id===t.dataset.dec);l.q--;if(l.q<1)cart=cart.filter(x=>x!==l);save()}
+ if(t.dataset.inc){const l=cart[+t.dataset.inc];if(l){l.q=Math.min(99,l.q+1);save()}}
+ if(t.dataset.dec){const l=cart[+t.dataset.dec];if(l){l.q--;if(l.q<1)cart=cart.filter(x=>x!==l);save()}}
+ if(t.dataset.col){selCol=t.dataset.col;t.parentElement.querySelectorAll(".cswatch").forEach(b=>b.setAttribute("aria-pressed",b===t));document.getElementById("colLbl").textContent=colName(selCol)}
+ if(t.dataset.thumb!==undefined){const g=document.querySelector(".pd .gal svg");if(g){g.outerHTML=t.querySelector("svg").outerHTML;t.parentElement.querySelectorAll("[data-thumb]").forEach(d=>d.classList.toggle("on",d===t))}}
+ if(t.id==="skip"){const m=document.getElementById("view");m.focus();m.scrollIntoView()}
+ if(t.dataset.brand||t.id==="bclear"){const b=t.dataset.brand;if(b)selB.has(b)?selB.delete(b):selB.add(b);else selB.clear();refreshCatalog()}
  if(t.dataset.slide)go(+t.dataset.slide);
  if(t.id==="pp"){paused=!paused;t.textContent=paused?"▶":"❚❚";t.setAttribute("aria-label",paused?"Reproducir":"Pausar")}
  if(t.dataset.rail){const r=document.getElementById(t.dataset.rail);r.scrollBy({left:+t.dataset.dir*r.clientWidth,behavior:"smooth"})}
- if(t.dataset.hc){document.querySelectorAll("#homeCats button").forEach(b=>b.classList.toggle("on",b===t));document.getElementById("homeCatRail").innerHTML=rail("r2",P.filter(p=>p.cat===t.dataset.hc));document.getElementById("viewAll").href="#catalogo-"+t.dataset.hc}
- if(t.id==="addPd")add(t.dataset.id,+document.getElementById("qv").textContent);
- if(t.id==="qm"||t.id==="qp"){const v=document.getElementById("qv");v.textContent=Math.max(1,+v.textContent+(t.id==="qp"?1:-1))}
- if(["askWa","checkoutWa","waFloat"].includes(t.id))toast("En el sitio real, esto abre el WhatsApp de Emart");
+ if(t.dataset.hc){document.querySelectorAll("#homeCats button").forEach(b=>b.classList.toggle("on",b===t));const hr=document.getElementById("homeCatRail");hr.innerHTML=rail("r2",P.filter(p=>p.cat===t.dataset.hc));reveal(hr);document.getElementById("viewAll").href="#catalogo-"+t.dataset.hc}
+ if(t.id==="addPd"&&!t.classList.contains("done")){const p=P.find(x=>x.id===t.dataset.id);add(p.id,+document.getElementById("qv").textContent,selCol||p.cols[0]);const o=t.textContent;t.textContent="✓ Agregado";t.classList.add("done");setTimeout(()=>{t.textContent=o;t.classList.remove("done")},1400)}
+ if(t.id==="qm"||t.id==="qp"){const v=document.getElementById("qv");v.textContent=Math.min(99,Math.max(1,+v.textContent+(t.id==="qp"?1:-1)));v.classList.remove("tick");void v.offsetWidth;v.classList.add("tick")}
+ if(t.id==="checkoutWa")waOpen(orderText());
+ if(t.id==="askWa"){const p=P.find(x=>x.id===document.getElementById("addPd").dataset.id);const c=selCol||p.cols[0];waOpen(`Hola Emart, quiero comprar ${document.getElementById("qv").textContent} × ${p.name}${p.cols.length>1?" ("+colName(c)+")":""} a ${fmt(p.price)} c/u. ¿Está disponible?\nMi ciudad: `)}
+ if(t.id==="waFloat")waOpen("Hola Emart, tengo una consulta: ");
  if(t.id==="accBtn")toast("Inicio de sesión de clientes (opcional)");
- if(t.id==="searchBtn"){const s=document.getElementById("searchbox");s.hidden=!s.hidden;if(!s.hidden)document.getElementById("q").focus()}
+ if(t.id==="searchBtn"){const s=document.getElementById("searchbox");s.hidden=!s.hidden;t.setAttribute("aria-expanded",!s.hidden);if(!s.hidden)document.getElementById("q").focus()}
  if(t.hasAttribute("data-close"))closeCart();
 });
 document.addEventListener("input",e=>{
- if(e.target.id==="q"){if(!document.getElementById("cgrid"))location.hash="#catalogo";else filterSearch(e.target.value.trim().toLowerCase())}
- if(e.target.id==="sort"){const g=document.getElementById("cgrid");const cards=[...g.children];const v=e.target.value;const pr=c=>+c.querySelector(".price b").textContent.replace(/\D/g,"");if(v)cards.sort((a,b)=>v==="a"?pr(a)-pr(b):pr(b)-pr(a));g.append(...cards)}
+ if(e.target.id==="q"){if(!document.getElementById("cgrid"))location.hash="#catalogo";else filterSearch(e.target.value.trim())}
+ if(e.target.id==="sort"){const g=document.getElementById("cgrid");const cards=[...g.children];const v=e.target.value;const pr=c=>+c.querySelector(".price b").textContent.replace(/\D/g,"");if(!v){refreshCatalog();return}cards.sort((a,b)=>v==="a"?pr(a)-pr(b):pr(b)-pr(a));g.append(...cards)}
 });
-document.addEventListener("submit",e=>{e.preventDefault();toast(e.target.id==="nl"?"Listo, tu cupón de 5% llegará pronto":"Mensaje enviado (demostración)");e.target.reset()});
-document.getElementById("menuBtn").onclick=()=>document.getElementById("nav").classList.toggle("open");
+const okContact=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||v.replace(/\D/g,"").length>=7;
+function fieldErr(el,msg,box){el.setAttribute("aria-invalid",!!msg);document.getElementById(box).textContent=msg||"";return !msg}
+document.addEventListener("submit",e=>{
+ e.preventDefault();const f=e.target;
+ if(f.id==="nl"){const el=document.getElementById("nlIn"),v=el.value.trim();if(!fieldErr(el,okContact(v)?"":"Escribe un correo válido o un número de WhatsApp.","nlErr")){el.focus();return}
+  fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{if(!r.ok)throw 0;toast("Listo, te avisaremos de las ofertas");f.reset()}).catch(()=>toast("No se pudo enviar. Escríbenos por WhatsApp."));return}
+ if(f.id==="cform"){const n=document.getElementById("cn"),c=document.getElementById("cp"),m=document.getElementById("cm");
+  const ok=[fieldErr(n,n.value.trim()?"":"Escribe tu nombre.","cnE"),fieldErr(c,okContact(c.value.trim())?"":"Escribe un WhatsApp o un correo válido.","cpE"),fieldErr(m,m.value.trim().length>=5?"":"Cuéntanos en qué te ayudamos.","cmE")];
+  if(ok.includes(false)){f.querySelector('[aria-invalid="true"]').focus();return}
+  waOpen(`Hola Emart, soy ${n.value.trim()} (${c.value.trim()}).\n${m.value.trim()}`);f.reset()}
+});
+document.addEventListener("focusout",e=>{const el=e.target;if(el.getAttribute&&el.getAttribute("aria-invalid")==="true"&&el.value.trim()){const box=el.getAttribute("aria-describedby");if(box)fieldErr(el,"",box)}});
+document.getElementById("menuBtn").onclick=()=>setMenu(!document.getElementById("nav").classList.contains("open"));
 const drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim");
-document.getElementById("cartBtn").onclick=()=>{drawer.hidden=false;scrim.hidden=false};
-function closeCart(){drawer.hidden=true;scrim.hidden=true}
+let lastFocus=null;
+function openCart(){lastFocus=document.activeElement;drawer.classList.add("open");scrim.classList.add("open");drawer.setAttribute("aria-hidden","false");document.body.classList.add("cart-open");setTimeout(()=>document.getElementById("closeCart").focus(),60)}
+function closeCart(){if(!drawer.classList.contains("open"))return;drawer.classList.remove("open");scrim.classList.remove("open");drawer.setAttribute("aria-hidden","true");document.body.classList.remove("cart-open");if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+document.getElementById("cartBtn").onclick=openCart;
 document.getElementById("closeCart").onclick=closeCart;scrim.onclick=closeCart;
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){closeCart();setMenu(false)}
+ if(e.key==="Tab"&&drawer.classList.contains("open")){const f=[...drawer.querySelectorAll("a[href],button:not([disabled])")];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
 
 const root=document.documentElement,bp=document.getElementById("brandPanel");let brand={};
 document.getElementById("openBrand").onclick=()=>bp.hidden=!bp.hidden;document.getElementById("closeBrand").onclick=()=>bp.hidden=true;
